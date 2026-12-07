@@ -26,7 +26,92 @@ This commands includes
 • Other IP Commands e.g. show ip route etc.
 <BR>
 
+## program:
+
+## server:
+
+```
+import socket
+import subprocess
+server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+server.bind(('localhost', 12345))
+server.listen(1)
+print("Server is waiting for client...")
+conn, addr = server.accept()
+print("Client connected:", addr)
+while True:
+    command = conn.recv(1024).decode()
+    if command.lower() == "exit":
+        break
+    try:
+        result = subprocess.check_output(
+            command,
+            shell=True,
+            stderr=subprocess.STDOUT
+        )
+        conn.send(result)
+    except subprocess.CalledProcessError as e:
+        conn.send(e.output)
+conn.close()
+server.close()
+
+
+
+
+```
+
+
+## client:
+
+```
+
+
+import socket
+import subprocess
+server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+server.bind(('localhost', 12345))
+server.listen(1)
+print("Server is waiting for client...")
+conn, addr = server.accept()
+print("Client connected:", addr)
+while True:
+    command = conn.recv(1024).decode()
+    if command.lower() == "exit":
+        break
+    try:
+        result = subprocess.check_output(
+            command,
+            shell=True,
+            stderr=subprocess.STDOUT
+        )
+        conn.send(result)
+    except subprocess.CalledProcessError as e:
+        conn.send(e.output)
+conn.close()
+server.close()
+
+
+
+
+```
+
 ## Output
 
+## server:
+
+<img width="510" height="482" alt="Screenshot 2026-11-27 091453" src="https://github.com/user-attachments/assets/a71d1ac8-376a-4c25-a0f0-08345f01acf0" />
+
+
+
+
+
+## client:
+
+
+<img width="560" height="443" alt="Screenshot 2026-11-27 091458" src="https://github.com/user-attachments/assets/238fb097-4910-47c7-a4f7-6a376ea8dd8f" />
+
+
+
+
 ## Result
-Thus Execution of Network commands Performed 
+Thus Execution of Network commands Performed
